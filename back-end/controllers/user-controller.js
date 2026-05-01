@@ -40,6 +40,7 @@ export const login = async (req, res) => {
         success: false,
         message: 'Invalid email or password'
       });
+    }
     res.status(500).json({
       success: false,
       message: 'Internal server error'
