@@ -35,6 +35,11 @@ export const login = async (req, res) => {
     });
   } catch (error) {
     console.error('Login error:', error.message);
+    if (error.message === 'Invalid credentials') {
+      return res.status(401).json({
+        success: false,
+        message: 'Invalid email or password'
+      });
     res.status(500).json({
       success: false,
       message: 'Internal server error'
