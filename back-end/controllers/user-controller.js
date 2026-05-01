@@ -91,6 +91,13 @@ export const register = async (req, res) => {
     });
   } catch (error) {
     console.error('Registration error:', error.message);
+    if(error.message === 'User with this email already exists'){
+      return res.status(401).json({
+        success: false,
+        message: 'User with this email already exists'
+      });
+    }
+      
     res.status(500).json({
       success: false,
       message: 'Internal server error'
