@@ -22,6 +22,8 @@ export const clearAuth = (): void => {
   localStorage.removeItem("user");
 };
 
+export const logout = clearAuth;
+
 // Check if token is expired (basic check)
 export const isTokenExpired = (): boolean => {
   const token = localStorage.getItem("token");

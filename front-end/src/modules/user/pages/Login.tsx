@@ -1,12 +1,4 @@
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Link, useNavigate, useLocation } from "react-router-dom";
@@ -15,7 +7,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { doLogin } from "../api/user-api";
 import { useState } from "react";
-import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Sparkles, Mail, Lock, AlertCircle, ArrowLeft, LogIn } from "lucide-react";
 
 const Login = () => {
   const navigate = useNavigate();
@@ -23,7 +15,6 @@ const Login = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
 
-  // Get the intended destination from location state, or default to dashboard
   const from = location.state?.from?.pathname || "/dashboard";
 
   const {
@@ -38,43 +29,29 @@ const Login = () => {
     },
   });
 
-  const loginSubmit = async (userData:any) => {
+  const loginSubmit = async (userData: any) => {
     setIsLoading(true);
     setError("");
-    
-    try {
-      console.log("Submitting login data:", userData);
-      const result = await doLogin(userData);
-      console.log("Login result:", result);
 
-      // Check if login was successful
+    try {
+      const result = await doLogin(userData);
+
       if (result.data && result.data.success && result.data.data && result.data.data.token) {
-        // Store token and role in localStorage
         localStorage.setItem("token", result.data.data.token);
         localStorage.setItem("role", result.data.data.user.role);
         localStorage.setItem("user", JSON.stringify(result.data.data.user));
-        
-        console.log("Token stored:", result.data.data.token);
-        console.log("Role stored:", result.data.data.user.role);
-        
-        // Navigate to intended destination or dashboard
+
         navigate(from, { replace: true });
       } else {
-        // Handle login failure
         setError(result.data?.message || "Login failed. Please check your credentials.");
       }
     } catch (error: any) {
       console.error("Login error:", error);
-      
-      // Handle different types of errors
       if (error.response) {
-        // Server responded with error status
         setError(error.response.data?.message || "Invalid credentials");
       } else if (error.request) {
-        // Network error
         setError("Network error. Please check your connection.");
       } else {
-        // Other errors
         setError("Something went wrong. Please try again.");
       }
     } finally {
@@ -83,59 +60,101 @@ const Login = () => {
   };
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-gradient-to-br from-indigo-100 via-purple-100 to-pink-100">
-      <Card className="w-full max-w-md rounded-xl border border-indigo-200 shadow-xl">
-        <CardHeader>
-          <CardTitle className="text-center font-bold text-indigo-600">Login Here</CardTitle>
-          <CardDescription className="text-center mt-2 text-indigo-600">
-            Welcome back! Get ready to test your knowledge.
-          </CardDescription>
-          <CardDescription className="text-center mt-1 text-indigo-400 italic">
-            QUIZ App Login form
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
+    <div className="min-h-screen bg-[#f8fafc] text-slate-900 flex items-center justify-center p-4 relative overflow-hidden">
+      <Link
+        to="/"
+        className="absolute top-6 left-6 inline-flex items-center gap-1.5 text-xs text-slate-500 hover:text-indigo-600 transition-colors font-medium"
+      >
+        <ArrowLeft className="w-4 h-4" /> Back to Home
+      </Link>
+
+      <div className="w-full max-w-md">
+        <div className="glass-panel p-8 rounded-3xl border border-slate-200 bg-white shadow-xl space-y-6">
+          {/* Logo & Header */}
+          <div className="text-center space-y-3">
+            <Link to="/" className="inline-flex items-center justify-center">
+              <img
+                src="/logo_light.png"
+                alt="TestEngine Logo"
+                className="h-24 w-auto dark:hidden object-contain"
+              />
+              <img
+                src="/logo_dark.png"
+                alt="TestEngine Dark Logo"
+                className="h-24 w-auto hidden dark:block object-contain"
+              />
+            </Link>
+
+            <div>
+              <h2 className="text-2xl font-black text-slate-900">Welcome Back</h2>
+              <p className="text-slate-500 text-xs mt-1">Sign in to your TestEngine account</p>
+            </div>
+          </div>
+
           {error && (
-            <Alert variant="destructive" className="mb-4">
-              <AlertDescription>{error}</AlertDescription>
-            </Alert>
+            <div className="bg-rose-50 border border-rose-200 text-rose-700 p-3 rounded-xl text-xs flex items-center gap-2">
+              <AlertCircle className="w-4 h-4 shrink-0" />
+              <span>{error}</span>
+            </div>
           )}
-          
+
           <form className="space-y-4" onSubmit={handleSubmit(loginSubmit)}>
-            <div className="grid gap-1">
-              <Label htmlFor="email">Email</Label>
-              <Input
-                {...register("email")}
-                type="email"
-                id="email"
-                placeholder="Enter your email"
-                disabled={isLoading}
-              />
-              <span className="text-sm text-red-500">{errors.email?.message}</span>
+            <div className="space-y-1.5">
+              <Label htmlFor="email" className="text-xs font-medium text-slate-700">Email Address</Label>
+              <div className="relative">
+                <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <Input
+                  {...register("email")}
+                  type="email"
+                  id="email"
+                  placeholder="alex@example.com"
+                  disabled={isLoading}
+                  className="glass-input pl-10 h-11 rounded-xl text-xs"
+                />
+              </div>
+              {errors.email?.message && (
+                <p className="text-[11px] text-rose-600">{String(errors.email?.message)}</p>
+              )}
             </div>
-            <div className="grid gap-1">
-              <Label htmlFor="password">Password</Label>
-              <Input
-                {...register("password")}
-                type="password"
-                id="password"
-                placeholder="Enter your password"
-                disabled={isLoading}
-              />
-              <span className="text-sm text-red-500">{errors.password?.message}</span>
+
+            <div className="space-y-1.5">
+              <div className="flex justify-between items-center">
+                <Label htmlFor="password" className="text-xs font-medium text-slate-700">Password</Label>
+              </div>
+              <div className="relative">
+                <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <Input
+                  {...register("password")}
+                  type="password"
+                  id="password"
+                  placeholder="••••••••"
+                  disabled={isLoading}
+                  className="glass-input pl-10 h-11 rounded-xl text-xs"
+                />
+              </div>
+              {errors.password?.message && (
+                <p className="text-[11px] text-rose-600">{String(errors.password?.message)}</p>
+              )}
             </div>
-            <Button type="submit" className="w-full mt-4" disabled={isLoading}>
-              {isLoading ? "Logging in..." : "Login"}
+
+            <Button
+              type="submit"
+              disabled={isLoading}
+              className="w-full glow-button text-white font-semibold text-xs h-11 rounded-xl shadow-md flex items-center justify-center gap-2 mt-2"
+            >
+              <LogIn className="w-4 h-4" />
+              {isLoading ? "Signing in..." : "Sign In"}
             </Button>
           </form>
-        </CardContent>
-        <CardFooter className="text-sm text-gray-500">
-          Don't have an account?
-          <span className="ml-1 text-blue-600">
-            <Link to="/register">Register</Link>
-          </span>
-        </CardFooter>
-      </Card>
+
+          <div className="pt-4 border-t border-slate-100 text-center text-xs text-slate-500">
+            Don't have an account?{" "}
+            <Link to="/register" className="text-indigo-600 font-semibold hover:underline">
+              Create an account
+            </Link>
+          </div>
+        </div>
+      </div>
     </div>
   );
 };

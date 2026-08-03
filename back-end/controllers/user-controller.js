@@ -1,4 +1,5 @@
-import { register as registerUser, login as loginUser, getUserById } from '../services/user-service.js';
+import { register as registerUser, login as loginUser, getUserById, toggleBookmark as toggleUserBookmark, getUserBookmarks } from '../services/user-service.js';
+import { getUserStats as fetchUserStats, getUserAttempts as fetchUserAttempts, getLeaderboard as fetchLeaderboard } from '../services/attempt-service.js';
 import { encryptPassword, compareHash } from '../utils/services/password-hash.js';
 import { generateToken } from '../utils/services/token.js';
 
@@ -107,7 +108,7 @@ export const register = async (req, res) => {
 
 export const profile = async (req, res) => {
   try {
-    const userId = req.user.userId;
+    const userId = req.user.userId || req.user.id;
     const user = await getUserById(userId);
 
     if (!user) {
@@ -124,7 +125,8 @@ export const profile = async (req, res) => {
           id: user._id,
           email: user.email,
           name: user.name,
-          role: user.role
+          role: user.role,
+          bookmarks: user.bookmarks || []
         }
       }
     });
@@ -133,6 +135,106 @@ export const profile = async (req, res) => {
     res.status(500).json({
       success: false,
       message: 'Internal server error'
+    });
+  }
+};
+
+export const getStats = async (req, res) => {
+  try {
+    const userId = req.user.userId || req.user.id;
+    const stats = await fetchUserStats(userId);
+    res.status(200).json({
+      success: true,
+      data: stats
+    });
+  } catch (error) {
+    console.error('Fetch user stats error:', error.message);
+    res.status(500).json({
+      success: false,
+      message: 'Failed to fetch user stats',
+      error: error.message
+    });
+  }
+};
+
+export const getAttempts = async (req, res) => {
+  try {
+    const userId = req.user.userId || req.user.id;
+    const attempts = await fetchUserAttempts(userId);
+    res.status(200).json({
+      success: true,
+      count: attempts.length,
+      data: attempts
+    });
+  } catch (error) {
+    console.error('Fetch user attempts error:', error.message);
+    res.status(500).json({
+      success: false,
+      message: 'Failed to fetch attempt history',
+      error: error.message
+    });
+  }
+};
+
+export const getLeaderboardData = async (req, res) => {
+  try {
+    const limit = req.query.limit ? parseInt(req.query.limit) : 10;
+    const leaderboard = await fetchLeaderboard(limit);
+    res.status(200).json({
+      success: true,
+      data: leaderboard
+    });
+  } catch (error) {
+    console.error('Fetch leaderboard error:', error.message);
+    res.status(500).json({
+      success: false,
+      message: 'Failed to fetch leaderboard',
+      error: error.message
+    });
+  }
+};
+
+export const handleToggleBookmark = async (req, res) => {
+  try {
+    const userId = req.user.userId || req.user.id;
+    const quizId = req.params.quizId;
+
+    if (!quizId) {
+      return res.status(400).json({
+        success: false,
+        message: 'Quiz ID parameter is required'
+      });
+    }
+
+    const result = await toggleUserBookmark(userId, quizId);
+    res.status(200).json({
+      success: true,
+      data: result
+    });
+  } catch (error) {
+    console.error('Toggle bookmark error:', error.message);
+    res.status(500).json({
+      success: false,
+      message: 'Failed to toggle bookmark',
+      error: error.message
+    });
+  }
+};
+
+export const getBookmarks = async (req, res) => {
+  try {
+    const userId = req.user.userId || req.user.id;
+    const bookmarks = await getUserBookmarks(userId);
+    res.status(200).json({
+      success: true,
+      data: bookmarks
+    });
+  } catch (error) {
+    console.error('Get bookmarks error:', error.message);
+    res.status(500).json({
+      success: false,
+      message: 'Failed to fetch bookmarks',
+      error: error.message
     });
   }
 };

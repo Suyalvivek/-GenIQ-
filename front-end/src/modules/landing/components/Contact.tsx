@@ -1,185 +1,139 @@
-import React from 'react';
-import { Mail, MessageSquare, Phone, MapPin, Clock, Send, CheckCircle } from 'lucide-react';
+import React, { useState } from 'react';
+import { Mail, MessageSquare, Phone, Send, CheckCircle2 } from 'lucide-react';
+import { toast } from 'sonner';
 
 const Contact = () => {
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setSubmitted(true);
+    toast.success("Thank you! Your message has been sent.");
+  };
+
   return (
-    <section id="contact" className="py-20 sm:py-32 bg-white">
-      <div className="container px-4 mx-auto">
-        <div className="text-center mb-16">
-          <div className="inline-flex items-center px-4 py-2 bg-blue-50 text-blue-700 rounded-full text-sm font-medium mb-6 border border-blue-200">
-            <MessageSquare className="w-4 h-4 mr-2" />
+    <section id="contact" className="py-20 sm:py-28 bg-[#f8fafc] text-slate-900 border-b border-slate-200/80">
+      <div className="container mx-auto px-4 lg:px-8 space-y-16">
+        <div className="text-center max-w-3xl mx-auto space-y-4">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 bg-indigo-50 text-indigo-600 rounded-full text-xs font-semibold border border-indigo-200 shadow-sm">
+            <MessageSquare className="w-3.5 h-3.5" />
             Get in Touch
           </div>
-          <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
-            Ready to Start Creating
-            <span className="block text-blue-600">
-              Amazing Quizzes?
-            </span>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight">
+            Have Questions? <br />
+            <span className="gradient-text">We'd Love to Connect</span>
           </h2>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Have questions about TestEngine? We'd love to hear from you. Send us a message and we'll respond as soon as possible.
+          <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+            Reach out to our support team for inquiries, feature suggestions, or feedback.
           </p>
         </div>
 
-        <div className="max-w-6xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-            {/* Contact Form */}
-            <div className="bg-white rounded-xl shadow-lg p-8 border border-gray-200">
-              <div className="flex items-center mb-8">
-                <div className="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center mr-4">
-                  <Send className="w-6 h-6 text-white" />
-                </div>
-                <div>
-                  <h3 className="text-2xl font-semibold text-gray-900">Send us a Message</h3>
-                  <p className="text-gray-600">We'll get back to you within 24 hours</p>
-                </div>
+        <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
+          {/* Contact Form */}
+          <div className="glass-panel p-8 rounded-3xl border border-slate-200 bg-white shadow-lg space-y-6">
+            <div className="flex items-center space-x-3 pb-4 border-b border-slate-100">
+              <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center border border-indigo-100">
+                <Send className="w-5 h-5" />
               </div>
-
-              <form className="space-y-6">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">First Name</label>
-                    <input
-                      type="text"
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors"
-                      placeholder="Your first name"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">Last Name</label>
-                    <input
-                      type="text"
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors"
-                      placeholder="Your last name"
-                    />
-                  </div>
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">Email</label>
-                  <input
-                    type="email"
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors"
-                    placeholder="your.email@example.com"
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">Subject</label>
-                  <select className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors">
-                    <option>General Inquiry</option>
-                    <option>Technical Support</option>
-                    <option>Feature Request</option>
-                    <option>Partnership</option>
-                    <option>Other</option>
-                  </select>
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">Message</label>
-                  <textarea
-                    rows={4}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors"
-                    placeholder="Tell us more about your inquiry..."
-                  ></textarea>
-                </div>
-                <button
-                  type="submit"
-                  className="w-full bg-blue-600 text-white font-semibold py-4 px-6 rounded-lg hover:bg-blue-700 transition-colors shadow-md"
-                >
-                  <Send className="w-5 h-5 inline mr-2" />
-                  Send Message
-                </button>
-              </form>
+              <div>
+                <h3 className="font-bold text-slate-900 text-base">Send Us a Message</h3>
+                <p className="text-xs text-slate-500">We usually reply within 24 hours</p>
+              </div>
             </div>
 
-            {/* Contact Information */}
-            <div className="space-y-8">
+            {submitted ? (
+              <div className="py-12 text-center space-y-3">
+                <div className="w-14 h-14 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto border border-emerald-200">
+                  <CheckCircle2 className="w-7 h-7" />
+                </div>
+                <h4 className="text-lg font-bold text-slate-900">Message Received!</h4>
+                <p className="text-xs text-slate-500">Thank you for reaching out. We will get back to you shortly.</p>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="space-y-1.5">
+                    <label className="text-xs text-slate-700 font-medium">First Name</label>
+                    <input
+                      type="text"
+                      required
+                      placeholder="Alex"
+                      className="w-full glass-input h-10 px-3.5 text-xs rounded-xl"
+                    />
+                  </div>
+                  <div className="space-y-1.5">
+                    <label className="text-xs text-slate-700 font-medium">Last Name</label>
+                    <input
+                      type="text"
+                      required
+                      placeholder="Morgan"
+                      className="w-full glass-input h-10 px-3.5 text-xs rounded-xl"
+                    />
+                  </div>
+                </div>
+
+                <div className="space-y-1.5">
+                  <label className="text-xs text-slate-700 font-medium">Email Address</label>
+                  <input
+                    type="email"
+                    required
+                    placeholder="alex@example.com"
+                    className="w-full glass-input h-10 px-3.5 text-xs rounded-xl"
+                  />
+                </div>
+
+                <div className="space-y-1.5">
+                  <label className="text-xs text-slate-700 font-medium">Message</label>
+                  <textarea
+                    rows={4}
+                    required
+                    placeholder="How can we help you?"
+                    className="w-full glass-input p-3 text-xs rounded-xl"
+                  ></textarea>
+                </div>
+
+                <button
+                  type="submit"
+                  className="w-full glow-button text-white font-semibold text-xs h-11 rounded-xl shadow-md flex items-center justify-center gap-2 mt-2"
+                >
+                  <Send className="w-3.5 h-3.5" /> Submit Inquiry
+                </button>
+              </form>
+            )}
+          </div>
+
+          {/* Contact Info Cards */}
+          <div className="space-y-4">
+            <div className="glass-panel p-6 rounded-2xl border border-slate-200 bg-white shadow-sm flex items-start gap-4">
+              <div className="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0 border border-indigo-100">
+                <Mail className="w-5 h-5" />
+              </div>
               <div>
-                <h3 className="text-2xl font-semibold text-gray-900 mb-6">Contact Information</h3>
-                <p className="text-lg text-gray-600 mb-8">
-                  Ready to get started with TestEngine? We're here to help you create engaging quizzes for your audience.
-                </p>
+                <h4 className="text-sm font-bold text-slate-900">Email Support</h4>
+                <p className="text-xs text-indigo-600 font-medium mt-0.5">support@testengine.com</p>
+                <p className="text-[11px] text-slate-500 mt-1">Dedicated team available Monday to Friday.</p>
               </div>
+            </div>
 
-              <div className="space-y-6">
-                <div className="flex items-start p-6 bg-white rounded-xl shadow-lg border border-gray-200">
-                  <div className="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
-                    <Mail className="w-6 h-6 text-white" />
-                  </div>
-                  <div>
-                    <h4 className="text-lg font-semibold text-gray-900 mb-2">Email Support</h4>
-                    <p className="text-gray-600 mb-1">support@TestEngine.com</p>
-                    <p className="text-sm text-gray-500">We'll respond within 24 hours</p>
-                  </div>
-                </div>
-
-                <div className="flex items-start p-6 bg-white rounded-xl shadow-lg border border-gray-200">
-                  <div className="w-12 h-12 bg-green-600 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
-                    <MessageSquare className="w-6 h-6 text-white" />
-                  </div>
-                  <div>
-                    <h4 className="text-lg font-semibold text-gray-900 mb-2">Live Chat</h4>
-                    <p className="text-gray-600 mb-1">Available during business hours</p>
-                    <p className="text-sm text-gray-500">Get instant help with your questions</p>
-                  </div>
-                </div>
-
-                <div className="flex items-start p-6 bg-white rounded-xl shadow-lg border border-gray-200">
-                  <div className="w-12 h-12 bg-purple-600 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
-                    <Phone className="w-6 h-6 text-white" />
-                  </div>
-                  <div>
-                    <h4 className="text-lg font-semibold text-gray-900 mb-2">Phone Support</h4>
-                    <p className="text-gray-600 mb-1">+1 (555) 123-4567</p>
-                    <p className="text-sm text-gray-500">Mon-Fri 9AM-6PM EST</p>
-                  </div>
-                </div>
+            <div className="glass-panel p-6 rounded-2xl border border-slate-200 bg-white shadow-sm flex items-start gap-4">
+              <div className="w-11 h-11 rounded-xl bg-cyan-50 text-cyan-600 flex items-center justify-center shrink-0 border border-cyan-100">
+                <MessageSquare className="w-5 h-5" />
               </div>
-
-              {/* Quick Support */}
-              <div className="bg-blue-50 rounded-xl p-6 border border-blue-200">
-                <h4 className="text-lg font-semibold text-gray-900 mb-4">Quick Support</h4>
-                <p className="text-gray-600 mb-6">
-                  Need help getting started? Check out our documentation or reach out to our support team.
-                </p>
-                <div className="space-y-3">
-                  <a href="#" className="flex items-center text-blue-600 hover:text-blue-700 font-medium transition-colors">
-                    <CheckCircle className="w-4 h-4 mr-2" />
-                    View Documentation →
-                  </a>
-                  <a href="#" className="flex items-center text-blue-600 hover:text-blue-700 font-medium transition-colors">
-                    <CheckCircle className="w-4 h-4 mr-2" />
-                    FAQ →
-                  </a>
-                  <a href="#" className="flex items-center text-blue-600 hover:text-blue-700 font-medium transition-colors">
-                    <CheckCircle className="w-4 h-4 mr-2" />
-                    Video Tutorials →
-                  </a>
-                </div>
+              <div>
+                <h4 className="text-sm font-bold text-slate-900">Community Discord & Forum</h4>
+                <p className="text-xs text-cyan-600 font-medium mt-0.5">discord.gg/testengine</p>
+                <p className="text-[11px] text-slate-500 mt-1">Connect with other quiz creators and developers.</p>
               </div>
+            </div>
 
-              {/* Response Time */}
-              <div className="bg-green-50 rounded-xl p-6 border border-green-200">
-                <div className="flex items-center mb-4">
-                  <Clock className="w-6 h-6 text-green-600 mr-3" />
-                  <h4 className="text-lg font-semibold text-gray-900">Response Time</h4>
-                </div>
-                <div className="grid grid-cols-2 gap-4 text-sm">
-                  <div>
-                    <div className="font-semibold text-green-600">Email</div>
-                    <div className="text-gray-600">Within 24 hours</div>
-                  </div>
-                  <div>
-                    <div className="font-semibold text-green-600">Live Chat</div>
-                    <div className="text-gray-600">Instant</div>
-                  </div>
-                  <div>
-                    <div className="font-semibold text-green-600">Phone</div>
-                    <div className="text-gray-600">Same day</div>
-                  </div>
-                  <div>
-                    <div className="font-semibold text-green-600">Documentation</div>
-                    <div className="text-gray-600">Always available</div>
-                  </div>
-                </div>
+            <div className="glass-panel p-6 rounded-2xl border border-slate-200 bg-white shadow-sm flex items-start gap-4">
+              <div className="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 border border-emerald-100">
+                <Phone className="w-5 h-5" />
+              </div>
+              <div>
+                <h4 className="text-sm font-bold text-slate-900">Direct Inquiries</h4>
+                <p className="text-xs text-emerald-600 font-medium mt-0.5">+1 (800) 555-QUIZ</p>
+                <p className="text-[11px] text-slate-500 mt-1">Enterprise & educator partner assistance.</p>
               </div>
             </div>
           </div>
@@ -189,4 +143,5 @@ const Contact = () => {
   );
 };
 
-export default Contact; 
+export default Contact;
+ 

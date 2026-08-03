@@ -12,10 +12,9 @@ app.use(express.json());
 app.use('/api/v1', indexRoute);
 app.use(Error404);
 
-// app.get('/',(req,res)=>{
-//     res.send('Hello World')
-// })
-;
+app.get('/', (req, res) => {
+  res.status(200).json({ status: 'online', service: 'TestEngine Backend API' });
+});
 const PORT = process.env.PORT || 5500;
 
 

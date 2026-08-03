@@ -67,3 +67,49 @@ export const getUserById = async (userId) => {
         throw error;
     }
 };
+
+export const toggleBookmark = async (userId, quizId) => {
+    try {
+        const user = await UserModel.findById(userId);
+        if (!user) {
+            throw new Error('User not found');
+        }
+
+        if (!user.bookmarks) {
+            user.bookmarks = [];
+        }
+
+        const index = user.bookmarks.indexOf(quizId);
+        let isBookmarked = false;
+
+        if (index > -1) {
+            user.bookmarks.splice(index, 1);
+            isBookmarked = false;
+        } else {
+            user.bookmarks.push(quizId);
+            isBookmarked = true;
+        }
+
+        await user.save();
+        return { isBookmarked, bookmarks: user.bookmarks };
+    } catch (error) {
+        console.error("Toggle bookmark error:", error);
+        throw error;
+    }
+};
+
+export const getUserBookmarks = async (userId) => {
+    try {
+        const user = await UserModel.findById(userId).populate({
+            path: 'bookmarks',
+            select: 'title description questions createdAt'
+        });
+        if (!user) {
+            throw new Error('User not found');
+        }
+        return user.bookmarks || [];
+    } catch (error) {
+        console.error("Get user bookmarks error:", error);
+        throw error;
+    }
+};

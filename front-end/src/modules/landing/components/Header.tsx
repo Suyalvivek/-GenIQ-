@@ -1,23 +1,10 @@
-import React from 'react';
-import { 
-  Edit3, 
-  Trophy, 
-  Users, 
-  Zap, 
-  Check, 
-  Star, 
+import { useState } from 'react';
+import {
+  Edit3,
   ArrowRight,
   Menu,
-  X,
-  Github,
-  Twitter,
-  Linkedin,
-  Mail,
-  Crown,
-  Target,
-  BookOpen
+  X
 } from 'lucide-react';
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
 
 const Header = () => {
@@ -25,18 +12,19 @@ const Header = () => {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/60 shadow-sm">
-      <div className="container flex h-16 items-center justify-between px-4">
-        <div className="flex items-center space-x-3">
-          <div className="relative">
-            <div className="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center">
-              <Edit3 className="h-6 w-6 text-white" />
-            </div>
-            <div className="absolute -top-1 -right-1 h-3 w-3 bg-green-500 rounded-full"></div>
-          </div>
-          <span className="text-2xl font-bold text-blue-600">
-            Test Engine
-          </span>
-        </div>
+      <div className="container flex h-20 items-center justify-between px-4">
+        <Link to="/" className="flex items-center group cursor-pointer py-1">
+          <img
+            src="/logo_light.png"
+            alt="TestEngine Logo"
+            className="h-14 md:h-18 w-auto dark:hidden object-contain transition-transform duration-300 group-hover:scale-105"
+          />
+          <img
+            src="/logo_dark.png"
+            alt="TestEngine Dark Logo"
+            className="h-14 md:h-18 w-auto hidden dark:block object-contain transition-transform duration-300 group-hover:scale-105"
+          />
+        </Link>
 
         <nav className="hidden md:flex items-center space-x-8">
           <a href="#features" className="text-sm font-medium text-gray-700 hover:text-blue-600 transition-colors duration-200">

@@ -1,33 +1,25 @@
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { registerSchema } from "../validations/register-validation";
+import { registerSchema, type RegisterSchema } from "../validations/register-validation";
 import { Link, useNavigate } from "react-router-dom";
 import { doRegister } from "../api/user-api";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Angry } from "lucide-react";
 import { useState } from "react";
+import { Sparkles, Mail, Lock, User, AlertCircle, ArrowLeft, UserPlus } from "lucide-react";
 
 const Register = () => {
   const [status, setStatus] = useState(false);
   const [message, setMessage] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
 
   const {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm({
+  } = useForm<RegisterSchema>({
     resolver: zodResolver(registerSchema),
     defaultValues: {
       email: "",
@@ -38,10 +30,10 @@ const Register = () => {
   });
 
   const registerSubmit = async (userData: unknown) => {
-    console.log("Form Submit", userData);
+    setIsLoading(true);
+    setStatus(false);
     try {
       const result = await doRegister(userData);
-      console.log("Result", result);
       if (result.data.success || result.status === 201) {
         navigate("/login");
       } else {
@@ -51,84 +43,124 @@ const Register = () => {
     } catch (err: any) {
       setStatus(true);
       setMessage(err.response?.data?.message || "Registration failed");
-      console.log("Register Fail", err);
+    } finally {
+      setIsLoading(false);
     }
   };
 
-  const alertJSX = (
-    <Alert variant="destructive">
-      <AlertTitle></AlertTitle>
-      <AlertDescription>
-        <Angry className="inline mr-2" />
-        {message}
-      </AlertDescription>
-    </Alert>
-  );
-
   return (
-    <div className="flex items-center justify-center min-h-screen bg-gradient-to-br from-indigo-100 via-purple-100 to-pink-100">
-      <Card className="w-full max-w-md rounded-xl border border-indigo-200 shadow-xl">
-        <CardHeader>
-          <CardTitle className="text-center text-indigo-600">
-            Register Here
-          </CardTitle>
-          <CardDescription className="text-center mt-2 text-indigo-600">
-            Join the ultimate quiz challenge!
-          </CardDescription>
-        </CardHeader>
+    <div className="min-h-screen bg-[#f8fafc] text-slate-900 flex items-center justify-center p-4 relative overflow-hidden">
+      <Link
+        to="/"
+        className="absolute top-6 left-6 inline-flex items-center gap-1.5 text-xs text-slate-500 hover:text-indigo-600 transition-colors font-medium"
+      >
+        <ArrowLeft className="w-4 h-4" /> Back to Home
+      </Link>
 
-        <CardContent>
-          {status && alertJSX}
+      <div className="w-full max-w-md">
+        <div className="glass-panel p-8 rounded-3xl border border-slate-200 bg-white shadow-xl space-y-6">
+          <div className="text-center space-y-3">
+            <Link to="/" className="inline-flex items-center justify-center">
+              <img
+                src="/logo_light.png"
+                alt="TestEngine Logo"
+                className="h-24 w-auto dark:hidden object-contain"
+              />
+              <img
+                src="/logo_dark.png"
+                alt="TestEngine Dark Logo"
+                className="h-24 w-auto hidden dark:block object-contain"
+              />
+            </Link>
+
+            <div>
+              <h2 className="text-2xl font-black text-slate-900">Create Account</h2>
+              <p className="text-slate-500 text-xs mt-1">Join TestEngine to build and attempt quizzes</p>
+            </div>
+          </div>
+
+          {status && (
+            <div className="bg-rose-50 border border-rose-200 text-rose-700 p-3 rounded-xl text-xs flex items-center gap-2">
+              <AlertCircle className="w-4 h-4 shrink-0" />
+              <span>{message}</span>
+            </div>
+          )}
 
           <form className="space-y-4" onSubmit={handleSubmit(registerSubmit)}>
             <input type="hidden" value="user" {...register("role")} />
 
-            <div className="grid gap-1">
-              <Label htmlFor="email">Email</Label>
-              <Input
-                {...register("email")}
-                type="email"
-                id="email"
-                placeholder="Enter your email"
-              />
-              <span className="text-red-400">{errors.email?.message}</span>
+            <div className="space-y-1.5">
+              <Label htmlFor="name" className="text-xs font-medium text-slate-700">Full Name</Label>
+              <div className="relative">
+                <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <Input
+                  {...register("name")}
+                  type="text"
+                  id="name"
+                  placeholder="Alex Morgan"
+                  disabled={isLoading}
+                  className="glass-input pl-10 h-11 rounded-xl text-xs"
+                />
+              </div>
+              {errors.name?.message && (
+                <p className="text-[11px] text-rose-600">{String(errors.name?.message)}</p>
+              )}
             </div>
 
-            <div className="grid gap-1">
-              <Label htmlFor="password">Password</Label>
-              <Input
-                {...register("password")}
-                type="password"
-                id="password"
-                placeholder="Enter your password"
-              />
-              <span className="text-red-400">{errors.password?.message}</span>
+            <div className="space-y-1.5">
+              <Label htmlFor="email" className="text-xs font-medium text-slate-700">Email Address</Label>
+              <div className="relative">
+                <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <Input
+                  {...register("email")}
+                  type="email"
+                  id="email"
+                  placeholder="alex@example.com"
+                  disabled={isLoading}
+                  className="glass-input pl-10 h-11 rounded-xl text-xs"
+                />
+              </div>
+              {errors.email?.message && (
+                <p className="text-[11px] text-rose-600">{String(errors.email?.message)}</p>
+              )}
             </div>
 
-            <div className="grid gap-1">
-              <Label htmlFor="name">Name</Label>
-              <Input
-                {...register("name")}
-                type="text"
-                id="name"
-                placeholder="Enter your name"
-              />
-              <span className="text-red-400">{errors.name?.message}</span>
+            <div className="space-y-1.5">
+              <Label htmlFor="password" className="text-xs font-medium text-slate-700">Password</Label>
+              <div className="relative">
+                <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <Input
+                  {...register("password")}
+                  type="password"
+                  id="password"
+                  placeholder="Create a strong password"
+                  disabled={isLoading}
+                  className="glass-input pl-10 h-11 rounded-xl text-xs"
+                />
+              </div>
+              {errors.password?.message && (
+                <p className="text-[11px] text-rose-600">{String(errors.password?.message)}</p>
+              )}
             </div>
 
-            <Button type="submit" className="w-full mt-4">
-              Register
+            <Button
+              type="submit"
+              disabled={isLoading}
+              className="w-full glow-button text-white font-semibold text-xs h-11 rounded-xl shadow-md flex items-center justify-center gap-2 mt-2"
+            >
+              <UserPlus className="w-4 h-4" />
+              {isLoading ? "Creating Account..." : "Create Account"}
             </Button>
           </form>
-        </CardContent>
 
-        <CardFooter className="text-sm text-gray-500">
-          Already have an account?{" "}
-          <span className="ml-1 text-blue-600">
-            <Link to="/login">Login</Link>
-          </span>
-        </CardFooter>
-      </Card>
+          <div className="pt-4 border-t border-slate-100 text-center text-xs text-slate-500">
+            Already have an account?{" "}
+            <Link to="/login" className="text-indigo-600 font-semibold hover:underline">
+              Sign In
+            </Link>
+          </div>
+        </div>
+      </div>
     </div>
   );
 };

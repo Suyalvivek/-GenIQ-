@@ -104,6 +104,8 @@ export const submit = async (req, res) => {
   try {
     const quizId = req.params.id;
     const userAnswers = req.body.answers;
+    const timeTakenSeconds = req.body.timeTakenSeconds || 0;
+    const userId = req.user?.userId || req.user?.id || null;
     
     if (!quizId) {
       return res.status(400).json({
@@ -119,7 +121,7 @@ export const submit = async (req, res) => {
       });
     }
     
-    const result = await submitQuiz(quizId, userAnswers);
+    const result = await submitQuiz(quizId, userAnswers, userId, timeTakenSeconds);
     
     res.status(200).json({
       success: true,

@@ -1,4 +1,5 @@
 import { QuizModel } from '../models/quiz-model.js';
+import { recordAttempt } from './attempt-service.js';
 import mongoose from 'mongoose';
 
 // Create a new quiz
@@ -123,7 +124,7 @@ export const getQuizById = async (quizId) => {
 };
 
 // Submit quiz and calculate score
-export const submitQuiz = async (quizId, userAnswers) => {
+export const submitQuiz = async (quizId, userAnswers, userId = null, timeTakenSeconds = 0) => {
   try {
     if (!userAnswers || !Array.isArray(userAnswers)) {
       throw new Error('User answers must be provided as an array');
@@ -157,11 +158,25 @@ export const submitQuiz = async (quizId, userAnswers) => {
 
     const scorePercentage = Math.round((score / quiz.questions.length) * 100);
 
+    let savedAttempt = null;
+    if (userId) {
+      savedAttempt = await recordAttempt({
+        userId,
+        quizId,
+        score,
+        scorePercentage,
+        totalQuestions: quiz.questions.length,
+        correctAnswers: score,
+        timeTakenSeconds: Number(timeTakenSeconds) || 0,
+      });
+    }
+
     return {
       total: quiz.questions.length,
       correct: score,
       scorePercentage: scorePercentage,
-      results: results
+      results: results,
+      attemptId: savedAttempt ? savedAttempt._id : null
     };
   } catch (err) {
     console.error("Error submitting quiz:", err.message);

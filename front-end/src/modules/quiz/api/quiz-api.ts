@@ -30,8 +30,35 @@ export const getQuizById = (quizId: string) => {
   });
 };
 
-export const submitQuiz = (quizId: string, answers: string[]) => {
-  return axios.post(`${QUIZ_API}/submit/${quizId}`, { answers }, {
+export const submitQuiz = (quizId: string, answers: string[], timeTakenSeconds = 0) => {
+  return axios.post(
+    `${QUIZ_API}/submit/${quizId}`,
+    { answers, timeTakenSeconds },
+    {
+      headers: {
+        Authorization: `Bearer ${localStorage.getItem("token") || ""}`,
+      },
+    }
+  );
+};
+
+export const generateQuiz = (topic: string, numQuestions: number = 5) => {
+  const GEMINI_API = import.meta.env.VITE_API_QUIZ_BASE_URL?.replace(/\/quiz\/?$/, '/gemini') || 'http://localhost:5500/api/v1/gemini';
+  return axios.post(`${GEMINI_API}/generate`, { topic, numQuestions }, {
+    headers: {
+      Authorization: `Bearer ${localStorage.getItem("token") || ""}`,
+    },
+  });
+};
+
+export const getAIExplanation = (payload: {
+  question: string;
+  userAnswer: string;
+  correctAnswer: string;
+  quizTitle?: string;
+}) => {
+  const GEMINI_API = import.meta.env.VITE_API_QUIZ_BASE_URL?.replace(/\/quiz\/?$/, '/gemini') || 'http://localhost:5500/api/v1/gemini';
+  return axios.post(`${GEMINI_API}/explain`, payload, {
     headers: {
       Authorization: `Bearer ${localStorage.getItem("token") || ""}`,
     },
