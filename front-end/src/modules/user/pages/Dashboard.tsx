@@ -9,7 +9,6 @@ import {
   Award,
   User,
   Settings,
-  Sparkles,
   Search,
   PlusCircle,
   TrendingUp,

@@ -7,7 +7,7 @@ import { registerSchema, type RegisterSchema } from "../validations/register-val
 import { Link, useNavigate } from "react-router-dom";
 import { doRegister } from "../api/user-api";
 import { useState } from "react";
-import { Sparkles, Mail, Lock, User, AlertCircle, ArrowLeft, UserPlus } from "lucide-react";
+import {  Mail, Lock, User, AlertCircle, ArrowLeft, UserPlus } from "lucide-react";
 
 const Register = () => {
   const [status, setStatus] = useState(false);

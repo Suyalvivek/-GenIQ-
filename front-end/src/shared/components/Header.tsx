@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { Sparkles, LogOut, User, Menu, X, LayoutDashboard, PlusCircle, BookOpen } from 'lucide-react';
+import {LogOut, User, Menu, X, LayoutDashboard, PlusCircle, BookOpen } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { validateAuth, getUserRole, clearAuth } from '@/shared/utils/auth';
 

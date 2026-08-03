@@ -7,7 +7,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { doLogin } from "../api/user-api";
 import { useState } from "react";
-import { Sparkles, Mail, Lock, AlertCircle, ArrowLeft, LogIn } from "lucide-react";
+import {  Mail, Lock, AlertCircle, ArrowLeft, LogIn } from "lucide-react";
 
 const Login = () => {
   const navigate = useNavigate();

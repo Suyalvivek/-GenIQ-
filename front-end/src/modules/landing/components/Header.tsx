@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import {
-  Edit3,
   ArrowRight,
   Menu,
   X
