@@ -9,12 +9,17 @@ const app = express();
 dotenv.config();
 app.use(cors());
 app.use(express.json());
+// Health Check endpoints for Render / deployment monitoring
+app.get('/', (req, res) => {
+  res.status(200).json({ status: 'online', service: 'TestEngine Backend API', timestamp: new Date() });
+});
+
+app.get('/health', (req, res) => {
+  res.status(200).json({ status: 'ok' });
+});
+
 app.use('/api/v1', indexRoute);
 app.use(Error404);
-
-app.get('/', (req, res) => {
-  res.status(200).json({ status: 'online', service: 'TestEngine Backend API' });
-});
 const PORT = process.env.PORT || 5500;
 
 
